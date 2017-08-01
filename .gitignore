@@ -6,5 +6,4 @@
 ehthumbs.db
 Thumbs.db
 
-/CG/BUILD_*/
-/CG_demos/BUILD_*/
+/BUILD_*/
