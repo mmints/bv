@@ -81,29 +81,6 @@ void apply_hist_spread(SimpleGrayImage &in, SimpleGrayImage &out, long (&hist)[2
     apply_lut(in, out, lut);
 }
 
-void apply_hist_equalization (SimpleGrayImage &in, SimpleGrayImage &out, long (&akk_hist)[256])
-{
-    out.resize(in.width(), in.height());
-    out.clear(0);
-    long abs_hist[256];
-    akku_hist(in, akk_hist);
-    absolut_hist(in, abs_hist);
-    
-    int min = 0;
-    int max = 255;
-    
-    hist_min_max(min, max, abs_hist);
-    
-    int lut[256];
-    for (int i = 0; i < 256; i++) {
-        lut[i] = i;
-        lut[i] = max * akk_hist[i];
-    }
-    apply_lut(in, out, lut);
-    
-    
-}
-
 int main ()
 {
     SimpleGrayImage img(RESOURCES_PATH "/lena.pgm");
@@ -112,7 +89,6 @@ int main ()
     absolut_hist(img, hist);
     print_hist(hist);
     apply_hist_spread(img, erg, hist);
-    apply_hist_equalization(img, erg, hist);
     erg.show();
 
 
